@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gianna Gatson | Portfolio</title>
+<meta name="claude:search" content="A personal online portfolio for a strategic communications student, with About Me, Résumé, Work Samples and Contact pages. Visitors browse a website redesign case study, a social campaign brief and budget, sports graphic designs, a press release, a feature article and certificates. Clean white and grey editorial layout with a navy accent and high-contrast serif headings, like a printed résumé folio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, confident, professional; editorial rather than flashy
+   IDEA: a printed résumé folio: thin rules, wide margins, a lowercase serif wordmark
+   PICTURE: one portrait on the About page; everything else is her work
+   COLOUR and TYPE: white and cool grey paper, navy ink and accent; Bodoni Moda headings, Inter text
+   LAYOUT: sticky top nav; each item is its own page (#hash view); 1100px column, square corners */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1522);--ink:light-dark(#141c2b,#e9edf3);--mute:light-dark(#5f6672,#a3acb9);--line:light-dark(#d9dde3,#26324a);--soft:light-dark(#f1f2f4,#141e30);--acc:light-dark(#1b2f52,#a9bfe3);--accInk:light-dark(#ffffff,#0d1522)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3.2vw,32px)}h3{font-size:21px}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--acc)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding-block:clamp(36px,5vw,72px)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:2px;background:var(--acc);color:var(--accInk);text-decoration:none;font-weight:500;font-size:15px}
+.btn.ghost{background:none;color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.meta{color:var(--mute);font-size:15px}
+img{max-width:100%;display:block}
+.view{display:none}.view.on{display:block;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+.logo{text-decoration:none;color:var(--acc);font-family:"Bodoni Moda",Didot,serif;font-size:28px;line-height:1;letter-spacing:-.02em}
+nav ul{display:flex;flex-wrap:wrap;gap:2px 22px;list-style:none;margin:0;padding:0}
+nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);text-decoration:none;font-weight:500;font-size:15px;border-bottom:1.5px solid transparent}
+nav a:hover{color:var(--ink)}nav a[aria-current=page]{color:var(--acc);border-bottom-color:var(--acc)}
+@media(max-width:640px){.bar{padding-block:10px}nav ul{gap:0 16px}nav a{font-size:14.5px}}
+</style>
+<header><div class="wrap bar">
+  <a class="logo" href="#about">gianna gatson</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#about" data-nav="about">About Me</a></li>
+    <li><a href="#resume" data-nav="resume">Résumé</a></li>
+    <li><a href="#work" data-nav="work">Work Samples</a></li>
+    <li><a href="#contact" data-nav="contact">Contact Me</a></li>
+  </ul></nav>
+</div></header>
+
+<main>
+<!-- ============ ABOUT ============ -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.portrait{aspect-ratio:4/5;overflow:hidden;background:var(--soft)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.name{font-size:clamp(48px,7.5vw,88px);line-height:.95;color:var(--acc);margin-bottom:18px}
+.role-line{color:var(--mute);font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:22px}
+.lede{font-size:18px;max-width:46ch}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,60px)}
+.facts{border-left:1px solid var(--line);padding-left:28px;margin:0}
+.facts dt{font-size:13px;font-weight:600;color:var(--mute);margin-top:18px}.facts dt:first-child{margin-top:0}.facts dd{margin:3px 0 0}
+@media(max-width:760px){.hero,.cols{grid-template-columns:1fr}.portrait{max-width:420px}.facts{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:22px}}
+</style>
+<section class="view" id="v-about">
+  <div class="wrap band hero">
+    <div class="portrait"><img src="img/headshot.jpg" alt="Portrait of Gianna Gatson on the TCU campus"></div>
+    <div>
+      <h1 class="name">gianna gatson</h1>
+      <div class="role-line">Strategic Communications · Texas Christian University · Class of 2027</div>
+      <p class="lede">I work where strategy and creative meet: building the brief, the plan and the budget, then making sure the finished work looks and sounds like the brand.</p>
+      <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#work">View work samples</a><a class="btn ghost" href="https://www.linkedin.com/in/gianna-gatson" target="_blank" rel="noopener">LinkedIn</a></p>
+    </div>
+  </div>
+  <div class="band" style="background:var(--soft)"><div class="wrap cols">
+    <div>
+      <h2>About me</h2>
+      <p>I'm a senior at Texas Christian University studying Strategic Communications and Digital Culture &amp; Data Analytics in the Bob Schieffer College of Communication. That combination sums me up pretty well: I love the creative side of a campaign, but I also want to know whether it worked, and why.</p>
+      <p>Right now I'm the creative director at ROXO, TCU's student-led advertising and PR agency, leading a five-person team through a website redesign for TCU's Koehler Center for Teaching Excellence. I'm also a marketing intern with TCU Athletics, where game days run anywhere from 1,500 to 45,000 fans. Before that I designed graphics for TCU Athletics' social channels and videoboards, worked on agency accounts at The Loomis Agency in Dallas, and answered constituent calls for Congressman Vince Fong's office.</p>
+      <p>Outside of class and work, I serve as Health and Wellness Chair for Sigma Kappa, volunteer with the Alzheimer's Association, and help out with League of Dreams, a sports league for children with special needs. I'm looking for a role in brand strategy, account management or content marketing where I can keep doing both halves of the work.</p>
+      <p><a href="https://www.linkedin.com/in/gianna-gatson" target="_blank" rel="noopener">Connect with me on LinkedIn →</a></p>
+    </div>
+    <dl class="facts">
+      <dt>Studying</dt><dd>B.S. Strategic Communications and Digital Culture &amp; Data Analytics, TCU · May 2027 · 3.86 GPA</dd>
+      <dt>Currently</dt><dd>Creative Director, ROXO Agency<br>Marketing Intern, TCU Athletics</dd>
+      <dt>Good at</dt><dd>Creative and media briefs, project management, social strategy, Photoshop and Canva design, campaign measurement</dd>
+      <dt>Certified</dt><dd><a href="#certifications">HubSpot Content Marketing · Anthropic AI Fluency</a></dd>
+    </dl>
+  </div></div>
+</section>
+
+<!-- ============ RESUME ============ -->
+<style>
+.res{max-width:860px}
+.res-head{text-align:center;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:8px}
+.res-head h1{margin-bottom:4px}
+.res h2{font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:var(--acc);border-bottom:1px solid var(--line);padding-bottom:6px;margin:30px 0 12px}
+.job{margin-bottom:20px}
+.job-top{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap}
+.job-top b{font-size:16.5px;font-weight:600}.job-top span{color:var(--mute);white-space:nowrap}
+.job em{color:var(--mute)}
+.job ul{margin:6px 0 0;padding-left:20px}.job li{margin-bottom:5px}
+</style>
+<section class="view" id="v-resume"><div class="wrap band"><div class="res">
+  <div class="res-head">
+    <h1>Gianna Gatson</h1>
+    <div class="meta">gianna.gatson2023@gmail.com · <a href="https://www.linkedin.com/in/gianna-gatson" target="_blank" rel="noopener">linkedin.com/in/gianna-gatson</a></div>
+  </div>
+
+  <h2>Education</h2>
+  <div class="job">
+    <div class="job-top"><b>Texas Christian University, Bob Schieffer College of Communication</b><span>Fort Worth, TX · May 2027</span></div>
+    <div>Bachelor of Science in Strategic Communications and Digital Culture &amp; Data Analytics · GPA 3.86</div>
+    <div class="meta">Dean's List, August 2023 to May 2026</div>
+  </div>
+
+  <h2>Experience</h2>
+  <div class="job">
+    <div class="job-top"><b>ROXO Agency</b><span>Fort Worth, TX</span></div>
+    <div class="meta">TCU's student-led advertising and public relations agency</div>
+    <div class="job-top"><em>Creative Director</em><span>August 2026 to present</span></div>
+    <ul>
+      <li>Lead creative development of brand awareness and website initiatives for TCU's William H. Koehler Center for Teaching Excellence, ensuring consistency with client direction and TCU branding standards.</li>
+      <li>Designed and led an 11-step website redesign plan covering goal setting, content audit, site map, copy and page layouts, imagery, testing and launch, managing the project from initiation to delivery.</li>
+      <li>Partner with the account executive on client relationship management, shaping, refining and presenting strategic creative deliverables in client meetings.</li>
+      <li>Apply project management practices to coordinate a 5-person cross-functional team (account planner, PR manager, social media manager, copywriter and graphic designer), aligning tasks with timelines and deliverables.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-top"><b>TCU Athletics Marketing Department</b><span>Fort Worth, TX</span></div>
+    <div class="job-top"><em>Marketing Intern</em><span>January 2026 to present</span></div>
+    <ul>
+      <li>Collaborate with full-time staff and fellow interns to execute game-day marketing operations at 13+ events per semester across 5 NCAA Division I sports.</li>
+      <li>Support fan engagement initiatives, promotional activities and in-venue marketing experiences for crowds of 1,500 to 45,000+ fans while following branding standards and event protocols.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-top"><b>The Loomis Agency</b><span>Dallas, TX</span></div>
+    <div class="job-top"><em>Account Service Intern</em><span>June 2026 to August 2026</span></div>
+    <ul>
+      <li>Served as project manager for a 7-person intern team; built and maintained Trello trackers, managed weekly deliverables and added interim deadlines for internal review.</li>
+      <li>Supported creative and media brief development through audience research and analysis of industry trends; built a hypothetical $25,000 monthly paid-social plan across three DMAs projected to generate 5.1 million impressions.</li>
+      <li>Built the KPI dashboard and market budgets for a social-first Salad and Go campaign, using analytics benchmarks to forecast engagement lift; the project was one of the few intern projects presented to the client.</li>
+      <li>Conducted competitive research for Golden Chick, applying insights to project strategies and tactical plans, including experiential marketing concepts for client consideration.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-top"><b>Office of Congressman Vince Fong</b><span>Bakersfield, CA</span></div>
+    <div class="job-top"><em>Congressional Intern</em><span>May 2025 to July 2025</span></div>
+    <ul>
+      <li>Supported constituent relationship management by responding to 10 to 30 phone inquiries daily, documenting community concerns and reporting feedback to the Congressman.</li>
+      <li>Compiled news clips three times weekly and drafted correspondence in the Congressman's voice for a community of 3,000 people affected by public safety power outages.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-top"><b>TCU Athletics Department</b><span>Fort Worth, TX</span></div>
+    <div class="job-top"><em>Creative Content Intern (Graphic Specialty)</em><span>January 2025 to December 2025</span></div>
+    <ul>
+      <li>Delivered original graphics from concept to completion for multiple seasonal teams in Adobe Photoshop, for videoboards, social media and email, meeting timelines and quality standards.</li>
+      <li>Maintained organized digital asset libraries to support collaboration across creative positions.</li>
+    </ul>
+  </div>
+
+  <h2>Certifications</h2>
+  <div class="job"><ul style="padding-left:20px;margin:0">
+    <li>HubSpot Academy, Content Marketing Certified (valid through December 2028)</li>
+    <li>Anthropic, AI Fluency: Framework &amp; Foundations</li>
+  </ul></div>
+
+  <h2>Campus and community involvement</h2>
+  <ul style="padding-left:20px;margin:0">
+    <li>Sigma Kappa Sorority, Health and Wellness Chair and member</li>
+    <li>TCU NOBEL Club, member</li>
+    <li>Sports Management Club, member</li>
+    <li>Alzheimer's Association, volunteer</li>
+    <li>League of Dreams, volunteer with a sports league for children with special needs</li>
+  </ul>
+
+  <h2>Skills</h2>
+  <p>Microsoft Office Suite, Google Workspace, WordPress, Trello, Sprinklr, Adobe Photoshop, Canva, Mintel, IBISWorld, Python, VS Code, GitHub</p>
+</div></div></section>
+
+<!-- ============ WORK INDEX ============ -->
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1px solid var(--line);overflow:hidden;background:var(--bg);transition:border-color .2s}
+.card:hover{border-color:var(--acc)}
+.card .thumb{aspect-ratio:16/10;background:var(--soft);overflow:hidden}
+.card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card .txt{padding:18px 20px 22px}.card h3{margin-bottom:6px}
+.tag{display:inline-block;font-size:13px;font-weight:500;color:var(--mute);margin-bottom:6px}
+.thumb.paper{display:grid;place-items:center;padding:24px;font-family:"Bodoni Moda",Didot,serif;font-size:24px;line-height:1.2;text-align:center;color:var(--acc);border-bottom:1px solid var(--line)}
+</style>
+<section class="view" id="v-work"><div class="wrap band">
+  <h1>Work samples</h1>
+  <p class="meta" style="margin-bottom:30px">Strategy, design and writing from agency, internship and class work. Click any project to open its page.</p>
+  <div class="grid">
+    <a class="card" href="#koehler"><div class="thumb"><img src="img/kc-home-after.jpg" alt=""></div><div class="txt"><span class="tag">Website redesign · Creative direction</span><h3>Koehler Center for Teaching Excellence</h3><p class="meta" style="margin:0">Before and after of a faculty-facing TCU website I'm leading at ROXO.</p></div></a>
+    <a class="card" href="#salad-and-go"><div class="thumb"><img src="img/sg-1.jpg" alt=""></div><div class="txt"><span class="tag">Campaign strategy · Brief, budgets, KPIs</span><h3>Salad and Go social campaign</h3><p class="meta" style="margin:0">My pieces of a team campaign pitched to the client at The Loomis Agency.</p></div></a>
+    <a class="card" href="#athletics"><div class="thumb"><img src="img/superfrog-bday.jpg" alt=""></div><div class="txt"><span class="tag">Graphic design · Photoshop</span><h3>TCU Athletics graphics</h3><p class="meta" style="margin:0">Social posts, a tournament template and videoboard graphics.</p></div></a>
+    <a class="card" href="#press-release"><div class="thumb paper">Smile Train to receive sizable donation</div><div class="txt"><span class="tag">Writing · Press release</span><h3>Smile Train news release</h3><p class="meta" style="margin:0">An AP-style release written for a PR writing class.</p></div></a>
+    <a class="card" href="#feature-article"><div class="thumb paper">Silencing the 'What Ifs'</div><div class="txt"><span class="tag">Writing · Feature article</span><h3>Silencing the 'What Ifs'</h3><p class="meta" style="margin:0">A student profile written for a music school's website.</p></div></a>
+    <a class="card" href="#certifications"><div class="thumb"><img src="img/cert-hubspot.jpg" alt="" style="object-position:center"></div><div class="txt"><span class="tag">Professional development</span><h3>Certificates</h3><p class="meta" style="margin:0">HubSpot Content Marketing and Anthropic AI Fluency.</p></div></a>
+  </div>
+</div></section>
+
+<!-- ============ shared project styles ============ -->
+<style>
+.back{display:inline-flex;min-height:44px;align-items:center;font-weight:600;text-decoration:none}
+.proj-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:34px}
+.role{border-top:2px solid var(--acc);background:var(--soft);padding:18px 20px;font-size:15px}
+.role b{display:block;margin-bottom:4px;font-weight:600}
+.shot{border:1px solid var(--line);overflow:hidden;background:var(--soft);cursor:zoom-in}
+figure{margin:0}figcaption{color:var(--mute);font-size:14.5px;margin-top:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sec{margin-top:52px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 0 26px}
+.stats div{padding:18px 18px 18px 0}.stats div+div{padding-left:18px;border-left:1px solid var(--line)}
+.stats b{display:block;font-family:"Bodoni Moda",Didot,serif;font-weight:500;font-size:clamp(34px,4.5vw,46px);line-height:1;color:var(--acc);margin-bottom:6px}.stats span{color:var(--mute);font-size:14.5px}
+@media(max-width:600px){.stats{grid-template-columns:1fr}.stats div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+.note{border-left:3px solid var(--acc);padding:4px 0 4px 16px;color:var(--mute);margin:0 0 24px;max-width:68ch}
+@media(max-width:760px){.proj-head,.two,.three{grid-template-columns:1fr}}
+</style>
+
+<!-- ============ KOEHLER ============ -->
+<style>
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.ba .lbl{font-weight:700;margin-bottom:8px}
+.ba .shot{max-height:720px;overflow:auto;cursor:auto}
+.changes{margin:16px 0 0;padding-left:20px}.changes li{margin-bottom:6px}
+@media(max-width:760px){.ba{grid-template-columns:1fr}.ba .shot{max-height:520px}}
+</style>
+<section class="view" id="v-koehler"><div class="wrap band">
+  <a class="back" href="#work">← All work samples</a>
+  <div class="proj-head">
+    <div><span class="tag">Website redesign · ROXO Agency · Fall 2026</span><h1>Koehler Center for Teaching Excellence</h1>
+    <p>TCU's Koehler Center supports faculty with teaching resources and learning technology, but its website had grown into a wall of tiles that made it hard for an instructor to find what they came for. Our ROXO team is redesigning it around how faculty actually look for help.</p>
+    <p><a class="btn" href="https://koehlercentstg.wpengine.com" target="_blank" rel="noopener">View the staging site</a></p></div>
+    <div class="role"><b>My role: Creative Director</b>I built and led the 11-step redesign plan (goals, content audit, site map, copy and layouts, imagery, testing, launch), directed the creative and kept it on TCU brand standards. Work was produced with our 5-person team: account planner, PR manager, social media manager, copywriter and graphic designer.</div>
+  </div>
+
+  <h2>Home page</h2>
+  <div class="ba">
+    <figure><div class="lbl">Before</div><div class="shot"><img src="img/kc-home-before.jpg" alt="Original Koehler Center home page with a building photo hero, two-row navigation and eight content tiles"></div></figure>
+    <figure><div class="lbl">After</div><div class="shot"><img src="img/kc-home-after.jpg" alt="Redesigned home page with a faculty photo hero, one-row navigation, a short welcome and three department cards"></div></figure>
+  </div>
+  <ul class="changes">
+    <li>Swapped the building photo for real people, so the first impression is "faculty focused" instead of "campus brochure."</li>
+    <li>Rebuilt navigation into one row with plainer labels (About Us, Syllabus, Teaching in Person, Teaching Online).</li>
+    <li>Replaced eight competing tiles with a short welcome and three clear departments: Learning Technology, Teaching &amp; Learning and Online Education.</li>
+  </ul>
+
+  <h2 class="sec">Learning Technologies page</h2>
+  <div class="ba">
+    <figure><div class="lbl">Before</div><div class="shot"><img src="img/kc-lt-before.jpg" alt="Original Learning Technologies page with dark gray tool cards and a related links sidebar"></div></figure>
+    <figure><div class="lbl">After</div><div class="shot"><img src="img/kc-lt-after.jpg" alt="Redesigned Learning Technologies page with a hero photo, a highlighted mission statement and light tool cards"></div></figure>
+  </div>
+  <ul class="changes">
+    <li>Added a hero photo and pulled the mission statement out as a highlighted quote.</li>
+    <li>Lightened the heavy gray cards so each tool (D2L, YuJa, Respondus, iThenticate &amp; Turnitin) is easier to scan, each with one clear button.</li>
+    <li>Updated copy to match what faculty actually use, such as "Visit TCU Online" and Turnitin.</li>
+  </ul>
+</div></section>
+
+<!-- ============ SALAD AND GO ============ -->
+<section class="view" id="v-salad-and-go"><div class="wrap band">
+  <a class="back" href="#work">← All work samples</a>
+  <div class="proj-head">
+    <div><span class="tag">Campaign strategy · The Loomis Agency · Summer 2026</span><h1>Salad and Go: "Lettuce Turn You On"</h1>
+    <p>Our seven-person intern team was asked to build a social-first campaign proving Salad and Go is a fast-food brand people can trust, love, crave and build into their routines. Our campaign was one of the few intern projects chosen to present to the client.</p></div>
+    <div class="role"><b>My role: brief, budgets and measurement</b>I worked on the creative brief and built the campaign's market budgets and KPI dashboard. The strategy was a team effort, and all of the creative (photography, social mock-ups, radio, merch and the experiential concept) was designed by our intern creative team, not by me.</div>
+  </div>
+
+  <h2>The challenge and the brief</h2>
+  <p class="note">The brand's values, purpose and voice were all there, but its social channels weren't saying them loudly enough. The brief had to close that gap.</p>
+  <div class="two">
+    <figure><img class="shot" src="img/sg-5.jpg" alt="The assignment slide"><figcaption>The assignment</figcaption></figure>
+    <figure><img class="shot" src="img/sg-8.jpg" alt="Business challenge slide"><figcaption>Business challenge</figcaption></figure>
+    <figure><img class="shot" src="img/sg-11.jpg" alt="Persona slide for Jill Romaine, 33, marketing manager in Phoenix"><figcaption>Persona: Jill, an exhausted 33-year-old Phoenix marketing manager</figcaption></figure>
+    <figure><img class="shot" src="img/sg-13.jpg" alt="Get, Who, To, By strategy slide"><figcaption>Get / Who / To / By: working millennials, 28 to 40, tired of choosing between convenience and quality</figcaption></figure>
+    <figure><img class="shot" src="img/sg-12.jpg" alt="Single-minded proposition slide"><figcaption>Single-minded proposition</figcaption></figure>
+    <figure><img class="shot" src="img/sg-14.jpg" alt="Insight slide: fast food usually doesn't make you feel very good"><figcaption>Insight</figcaption></figure>
+  </div>
+
+  <h2 class="sec">Market budgets</h2>
+  <p>I split a $25,000 monthly paid-social budget across three markets by size, then within each market between awareness (40%) and conversion (60%), across Facebook and Instagram paid ads, organic Instagram and TikTok, and local influencers.</p>
+  <div class="three">
+    <figure><img class="shot" src="img/sg-33.jpg" alt="Phoenix budget: $12,500 per month"><figcaption>Phoenix · $12,500/month</figcaption></figure>
+    <figure><img class="shot" src="img/sg-34.jpg" alt="Tucson budget: $8,750 per month"><figcaption>Tucson · $8,750/month</figcaption></figure>
+    <figure><img class="shot" src="img/sg-35.jpg" alt="Las Vegas budget: $3,750 per month"><figcaption>Las Vegas · $3,750/month</figcaption></figure>
+  </div>
+
+  <h2 class="sec">KPI dashboard</h2>
+  <p>To show the client what success would look like, I benchmarked current organic performance and projected lift for the 13-week campaign: about 1.5 million to 5.1 million impressions per quarter, plus engagement-rate targets by platform and attendance and social goals for a four-hour experiential event.</p>
+  <div class="stats">
+    <div><b>1.5M</b><span>Impressions per quarter today (organic only)</span></div>
+    <div><b>5.1M</b><span>Estimated impressions per quarter with the 13-week campaign</span></div>
+    <div><b>3x</b><span>Estimated lift in impressions</span></div>
+  </div>
+  <div class="three">
+    <figure><img class="shot" src="img/sg-48.jpg" alt="Impressions before and after: 1.5M to 5.1M per quarter"><figcaption>Estimated 3x lift in impressions</figcaption></figure>
+    <figure><img class="shot" src="img/sg-49.jpg" alt="Engagement rate targets for Instagram, Facebook and TikTok"><figcaption>Engagement-rate targets by platform</figcaption></figure>
+    <figure><img class="shot" src="img/sg-52.jpg" alt="Experiential KPIs: 200 to 250 vehicles, 30 to 50 tags, 20 to 30 shares"><figcaption>Experiential event KPIs, 11 a.m. to 3 p.m.</figcaption></figure>
+  </div>
+
+  <h2 class="sec">How it came together</h2>
+  <p>For context, here's where my pieces plugged into the team's plan.</p>
+  <div class="two">
+    <figure><img class="shot" src="img/sg-25.jpg" alt="Content pillars: cravability, transparency, routine, personality"><figcaption>Content pillars (team strategy, designed by the creative team)</figcaption></figure>
+    <figure><img class="shot" src="img/sg-30.jpg" alt="Phoenix media flowchart by month and channel"><figcaption>Phoenix media rollout (team media plan)</figcaption></figure>
+  </div>
+
+  <h2 class="sec">Final campaign deliverables</h2>
+  <p class="note">Final creative by our intern creative team. These pieces bring the strategy to life and show how the brief, budgets and KPIs turned into a campaign.</p>
+  <div class="two">
+    <figure><img class="shot" src="img/sg-19.jpg" alt="Instagram feed mock-ups"><figcaption>Instagram feed</figcaption></figure>
+    <figure><img class="shot" src="img/sg-20.jpg" alt="Instagram Reels mock-ups"><figcaption>Instagram Reels</figcaption></figure>
+    <figure><img class="shot" src="img/sg-22.jpg" alt="Instagram Story mock-ups"><figcaption>Instagram Stories</figcaption></figure>
+    <figure><img class="shot" src="img/sg-37.jpg" alt="Billboard mock-ups"><figcaption>Out-of-home billboards</figcaption></figure>
+    <figure><img class="shot" src="img/sg-39.jpg" alt="30-second radio script"><figcaption>30-second radio spot</figcaption></figure>
+    <figure><img class="shot" src="img/sg-42.jpg" alt="Free car wash experiential event concept"><figcaption>Experiential event: Salad and Go free car wash</figcaption></figure>
+    <figure><img class="shot" src="img/sg-44.jpg" alt="Car wash tunnel concept with veggie costumes"><figcaption>Car wash event concept</figcaption></figure>
+    <figure><img class="shot" src="img/sg-46.jpg" alt="Branded merchandise mock-ups"><figcaption>Branded merch</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- ============ ATHLETICS ============ -->
+<style>
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.gal .wide{grid-column:1/-1}
+@media(max-width:760px){.gal{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-athletics"><div class="wrap band">
+  <a class="back" href="#work">← All work samples</a>
+  <div class="proj-head">
+    <div><span class="tag">Graphic design · TCU Athletics · 2025</span><h1>TCU Athletics graphics</h1>
+    <p>As a creative content intern with a graphic specialty, I designed original assets from concept to completion in Adobe Photoshop for TCU's social channels, videoboards and emails, working within the athletics brand standards.</p></div>
+    <div class="role"><b>Tools</b>Adobe Photoshop · TCU Athletics brand system</div>
+  </div>
+  <div class="gal">
+    <figure><img class="shot" src="img/easter.jpg" alt="Happy Easter from TCU Athletics graphic with Superfrog hatching from an egg"><figcaption><b>Happy Easter.</b> Holiday graphic posted on TCU Athletics' social channels.</figcaption></figure>
+    <figure><img class="shot" src="img/volleyball.jpg" alt="Sandy Frogs Invitational beach volleyball result template"><figcaption><b>Sandy Frogs Invitational.</b> Reusable beach volleyball results template for social.</figcaption></figure>
+    <figure class="wide"><img class="shot" src="img/superfrog-bday.jpg" alt="Happy Birthday Superfrog videoboard graphic"><figcaption><b>Happy Birthday, Superfrog!</b> Videoboard graphic.</figcaption></figure>
+    <figure><img class="shot" src="img/lupton500.jpg" alt="500 Wins at Lupton graphic over Lupton Stadium at sunset"><figcaption><b>500 Wins at Lupton.</b> Videoboard graphic celebrating baseball's milestone.</figcaption></figure>
+    <figure><img class="shot" src="img/raffle.jpg" alt="Frogball USA season ticket holder attendance raffle form banner"><figcaption><b>Frogball season ticket holder raffle.</b> Header for the attendance raffle form.</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- ============ PRESS RELEASE ============ -->
+<style>
+.doc{max-width:740px;margin:0 auto;background:var(--bg);border:1px solid var(--line);padding:clamp(24px,5vw,56px);font-size:16.5px}
+.doc h1{font-size:clamp(28px,4vw,38px)}
+.doc .sub{font-style:italic;font-size:18px;color:var(--mute)}
+.doc p{max-width:none}
+.doc .end{text-align:center;letter-spacing:.3em}
+</style>
+<section class="view" id="v-press-release"><div class="wrap band">
+  <a class="back" href="#work">← All work samples</a>
+  <p class="note">Written for a public relations writing class in AP style. The donation scenario, spokesperson and quotes are fictional.</p>
+  <article class="doc">
+    <p><b>FOR IMMEDIATE RELEASE</b></p>
+    <p class="meta">Media contact: Gianna Gatson, Smile Train</p>
+    <h1>Smile Train to receive sizable donation from billionaire philanthropist</h1>
+    <p class="sub">Former wife of Amazon founder Jeff Bezos, MacKenzie Scott, donates $2 million of her new fortune.</p>
+    <p><b>NEW YORK – Oct. 20, 2025 –</b> Smile Train is an organization dedicated to providing medical care to children with cleft lips and cleft palates. MacKenzie Scott's $2 million donation will be used to help children around the world.</p>
+    <p>MacKenzie Scott has made a name for herself outside of her ex-husband, billionaire Jeff Bezos. Post divorce she is now one of the richest women in the world and committed to giving away much of her wealth to various philanthropies and nonprofits. One of the organizations she has chosen to support is Smile Train, an international nonprofit that provides free cleft lip and palate surgeries for children in rural areas. Scott's contribution to Smile Train reflects her long-standing pattern of trust-based philanthropy.</p>
+    <p>Cleft palates are a congenital condition that occurs during pregnancy where the roof of the mouth does not close, leaving an opening that makes breathing, eating, hearing and speaking harder. Due to ongoing myths that come from a lack of awareness surrounding cleft palates, children often face social challenges as well. These exclusions include being teased by other kids, kept out of school or even being removed from public life by families in fear of ridicule.</p>
+    <p>Scott's sizable donation to Smile Train will allow the organization to double the number of children who will be able to receive cleft surgeries in rural India and sub-Saharan Africa. Moreover, this donation will allow Smile Train to support nutritional programs for children too underweight to undergo surgical procedures. Post surgery, Smile Train does not stop providing care for their children. The organization also aims to expand the reach of speech therapy for those who live in remote communities through digital mediums, as well as launch campaigns that aim to reduce the stigma around cleft lips. Donors will see their impact through clear evaluation metrics that track surgery volumes, complication rates and speech outcomes. These initiatives will be announced formally Oct. 20 at Smile Train's World Cleft Day in New York. Families, partnering doctors and donors will be present to share impactful stories and highlight new achievements.</p>
+    <p>Smile Train is dedicated to providing sustainable care for children in these communities. Rather than sending teams over from wealthier metropolitan areas, Smile Train provides additional professional development to local doctors and medical professionals. Furthermore, they provide resources to local hospitals including new sterilization equipment, pulse oximeters and portable anesthesia monitors. This creates long-term solutions for children who have cleft palates in rural areas.</p>
+    <p>Chief Executive Officer Ellen Hachman says, "What excites me the most is training local doctors. It means independence for communities and a future where no child has to wait for visiting teams to arrive." This mindset has led Smile Train to be the largest cleft charity in the world. Currently Hachman and her team have supported 1.5 million surgeries across over 85 countries, working with over 1,100 hospitals and 2,200 surgeons to ensure qualified healthcare providers for children in need through simulation labs, safety modules and mentoring programs.</p>
+    <p>This work, although rewarding, is not without its tolls. Hachman says the children are what get her through. "I keep a stack of drawings from kids whose lives we've changed. On the hardest days, those pictures remind me why we push for sustainable solutions."</p>
+    <p>Donations are an essential part of Smile Train's business model. The average cost of surgery is just $250. MacKenzie Scott's generous donation "… is transformational …" says Hachman. "… we can reach children invisible to the healthcare system for far too long." Thanks to corporate sponsorships, foundation grants and the support of donors like MacKenzie Scott, Smile Train is able to continue to provide surgeries to children affected by cleft palates in rural areas.</p>
+    <p>To learn more about Smile Train and their mission, please visit <a href="https://www.smiletrain.org" target="_blank" rel="noopener">smiletrain.org</a>.</p>
+    <p><b>About Smile Train</b><br>Smile Train is a nonprofit organization based out of Calabasas, California, that provides cleft palate surgeries for children from rural areas, such as India and sub-Saharan Africa. Since its founding in 1999, Smile Train has been dedicated to creating sustainable solutions by empowering local medical professionals through training resources and providing essential surgical tools. In addition to surgical care, the organization supports nutritional programs, cleft palate awareness campaigns and accessible post-surgery speech therapy.</p>
+    <p>Under the leadership of CEO Ellen Hachman, the organization has become the largest cleft charity in the world, supporting more than 1.5 million pediatric surgeries across 85 countries. Through its local-partner model, Smile Train ensures children receive long-term access to safe and comprehensive care.</p>
+    <p class="end">###</p>
+  </article>
+</div></section>
+
+<!-- ============ FEATURE ARTICLE ============ -->
+<section class="view" id="v-feature-article"><div class="wrap band">
+  <a class="back" href="#work">← All work samples</a>
+  <p class="note">Feature article (1,181 words) written as if for the Musicians Institute website, aimed at prospective students.</p>
+  <article class="doc">
+    <p class="meta">By Gianna Gatson</p>
+    <h1>Silencing the 'What Ifs'</h1>
+    <p class="sub">Newly enrolled Musicians Institute guitarist Lukas Gatson shares why he chose to pursue the arts in an attempt to live life without regret</p>
+    <p>While the stability of a 9-to-5 job and traditional education has its obvious appeal, chasing a dream means stepping into the unknown, where passion can become reality. For guitar student Lukas Gatson, leading with his heart got him exactly where he was meant to be.</p>
+    <p>As college application season is fast approaching, students from all over the country are beginning to imagine the rest of their lives. For some this includes a 4-year university, cubicles and a steady occupation. For others this means entering the workforce. Finally there are a lucky few who will venture outside the status quo and dare to forge a new path.</p>
+    <p>18-year-old Lukas Gatson is a freshman guitar performance major at Musicians Institute in Hollywood, California. He started playing the guitar 4 years ago, as a freshman in high school. "I found it and I loved it," Lukas told us. "I just knew, even when I played little simple things I had a genuine joy for what I was doing."</p>
+    <p>Although high school is when Lukas' love for performance sparked, he also recalls his struggles with traditional education, admitting, "Academically I was horrible." Music seemed to be the only thing he was ever really good at. He remembers nights at the kitchen table struggling to understand homework and forcing himself to care about what Pi stands for (kudos to those who have it memorized).</p>
+    <p>Yet the question still lingered in his mind: traditional school or music? Lukas could have gone to his local community college and continued to learn about prepositional phrases and the make-up of the cell before transferring to a larger school for a degree in business. It was a solid plan. It was the route both of his parents took. As a result both his mom and dad do well for themselves and are able to provide for Lukas and his sister. His sister is now attending a 4-year university in Texas. All stable, traditional paths, but for Lukas the choice had to be music: "On my death bed, if I didn't pursue what I genuinely loved, I knew I'd sit there and regret it."</p>
+    <p>Regret is a word we often hear from the older generation. This big cloud looming over people. You remember! "I could have been great," your grandma says, reminiscing about her time as a dancer. You laugh at her and roll your eyes because you don't know what she was capable of, and neither did she. Now she is left at 80 years old, head full of "what ifs" and "what could have beens."</p>
+    <p>When being convinced to choose the arts, I assume you get told lots of stories of the people who made it: "Fleetwood Mac started as a high school band practicing out of a garage," or "Guns N' Roses are from Indiana so if they can do it, so can you," or even the phrase "It has to be someone, why not you?"</p>
+    <p>It's easier to envision the hypothetical grandma sitting on the couch telling stories about what could have been than the tales of people who against all odds make it big. After talking to Lukas, I think to him there is more to pursuing music than just "making it." Of course being successful is the goal, but to Lukas it's also about taking the chance to live regret-free.</p>
+    <p>"My big thing is… for music… that I am just trying," he confided. "I am attempting my dream life. That's what really matters to me. If I really don't achieve it then that's okay. Again, what's really important to me is that I tried."</p>
+    <p>The inevitable questions start flooding in… "Well what if you don't make it?" or "What if you end up homeless?" What if? What if? How is someone supposed to accomplish their dream with all these questions surrounding it?</p>
+    <p>I asked Lukas if he ever worried about the "what ifs." "Of course I do," he told me with a laugh. "People won't stop asking me about what if I don't make it. It's not the most stable thing, but I cannot exaggerate this enough; you have one life to live. If you don't chase something you'll never get that chance again."</p>
+    <p>At 18, Lukas has the gall and wherewithal to boldly chase what he wants. So many of us wish we could be so lucky to stare into the unknown and dive in headfirst. Not to say that we aren't fearful of what's ahead, but we should recognize the fear and continue anyway. That is the mentality that has inevitably led him to the Musicians Institute (MI).</p>
+    <p>When asked why MI, Lukas reflected on his first visit to our campus. "They don't have this really specific criteria that they want you to meet. They wanna know what you wanna do, and what your goals are and what you like and they wanna help you. Just basically be the best version of yourself and that really stuck out to me." Musicians Institute is proud to be a place for students like Lukas to call home.</p>
+    <p>Lukas starts school next week. He just finished up orientation where he picked out his classes, including Harmony &amp; Theory, Ear Training, Rhythm Reading, Guitar Technique, Guitar Reading, Guitar Performance and Guitar Gear Mastery. You can clearly see that MI has curated a schedule that fits Lukas's unique needs as a Guitar Performance major. MI does not believe in sticking students on a conveyor belt and sending them out into the world as identical robots. They foster creativity and connection with each of their students.</p>
+    <p>Lukas has big dreams of performing on a stage, hearing the crowd roar at the Hollywood Bowl while surrounded by bandmates. He is taking the first step to making his dream a reality. With this being said, it is important to remember that Lukas knows that "…the joy is in the journey." His goals during his first year at Musicians Institute are to "make connections and try new experiences," as well as advance as a musician. "I want to soak up every moment that I am so fortunate to have here," he said with a smile. "I feel like I am really in the right place for me."</p>
+    <p>Lukas has advice for others in a similar situation: "Life is too short to live by what someone else thinks is acceptable." Whether your passion is guitar, poetry, accounting, journalism or even becoming an astronaut, consider what young Lukas Gatson urges those around him to do: trust yourself and fully lean into whatever it is that you love.</p>
+    <p>"Two roads diverged in a yellow wood," wrote poet Robert Frost. Like Frost's traveler, Lukas Gatson took the road less traveled, and it made all the difference. We here at Musicians Institute hope you will feel inspired to do the same.</p>
+  </article>
+</div></section>
+
+<!-- ============ CERTIFICATIONS ============ -->
+<section class="view" id="v-certifications"><div class="wrap band">
+  <a class="back" href="#work">← All work samples</a>
+  <h1>Certificates</h1>
+  <p class="meta" style="margin-bottom:28px">Professional development I've completed alongside my degree.</p>
+  <div class="two">
+    <figure><img class="shot" src="img/cert-hubspot.jpg" alt="HubSpot Academy Content Marketing Certified certificate for Gianna Gatson"><figcaption><b>Content Marketing Certified</b>, HubSpot Academy. Content planning, creation, promotion and analysis. Valid Nov. 2026 to Dec. 2028.</figcaption></figure>
+    <figure><img class="shot" src="img/cert-anthropic.jpg" alt="Anthropic AI Fluency: Framework and Foundations certificate of completion for Gianna Gatson"><figcaption><b>AI Fluency: Framework &amp; Foundations</b>, Anthropic. Working with AI effectively, efficiently, ethically and safely.</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- ============ CONTACT ============ -->
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center}
+.cbox{background:var(--acc);color:var(--accInk);padding:clamp(26px,4vw,44px)}
+.cbox a{color:inherit;font-weight:700;font-size:clamp(18px,2.4vw,22px);overflow-wrap:anywhere}
+.cbox .row{padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--accInk) 30%,transparent)}.cbox .row:last-child{border:0}
+.cbox small{display:block;opacity:.8;font-size:14px}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-contact"><div class="wrap band contact">
+  <div>
+    <h1>Let's talk.</h1>
+    <p class="lede" style="font-size:19px">Whether you're hiring for an internship or entry-level role, have a project in mind or just want to compare notes on brand strategy, I'd love to hear from you.</p>
+    <p><a class="btn" href="mailto:gianna.gatson2023@gmail.com">Email me</a></p>
+  </div>
+  <div class="cbox">
+    <div class="row"><small>Email</small><a href="mailto:gianna.gatson2023@gmail.com">gianna.gatson2023@gmail.com</a></div>
+    <div class="row"><small>LinkedIn</small><a href="https://www.linkedin.com/in/gianna-gatson" target="_blank" rel="noopener">linkedin.com/in/gianna-gatson</a></div>
+    <div class="row"><small>Based in</small><span style="font-weight:700;font-size:20px">Fort Worth, Texas</span></div>
+  </div>
+</div></section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,14,26,.9);display:none;place-items:center;padding:20px;cursor:zoom-out}
+.lb.on{display:grid}.lb img{max-height:92vh;max-width:96vw}
+</style>
+<footer><div class="wrap"><span>© 2026 Gianna Gatson</span><span><a href="mailto:gianna.gatson2023@gmail.com">gianna.gatson2023@gmail.com</a> · <a href="https://www.linkedin.com/in/gianna-gatson" target="_blank" rel="noopener">LinkedIn</a></span></div></footer>
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged image"><img alt=""></div>
+
+<script>
+{
+const views=['about','resume','work','koehler','salad-and-go','athletics','press-release','feature-article','certifications','contact'];
+const parent={koehler:'work','salad-and-go':'work',athletics:'work','press-release':'work','feature-article':'work',certifications:'work'};
+const show=()=>{
+  let v=(location.hash||'#about').slice(1);if(!views.includes(v))v='about';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  const top=parent[v]||v;
+  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===top)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const t={about:'About Me',resume:'Résumé',work:'Work Samples',contact:'Contact Me',koehler:'Koehler Center Redesign','salad-and-go':'Salad and Go Campaign',athletics:'TCU Athletics Graphics','press-release':'Press Release','feature-article':'Feature Article',certifications:'Certificates'}[v];
+  document.title='Gianna Gatson | '+t;
+  window.scrollTo(0,0);
+};
+window.addEventListener('hashchange',show);show();
+const lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.addEventListener('click',e=>{const i=e.target.closest('img.shot, .shot:not(.ba .shot) img');if(i&&!e.target.closest('.ba')){li.src=i.src;li.alt=i.alt;lb.classList.add('on')}});
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+}
+</script>
+</body>
+</html>
